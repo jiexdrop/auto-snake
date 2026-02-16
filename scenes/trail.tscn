@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://djm3k8l5yh8m"]
+
+[ext_resource type="Script" path="res://scripts/trail.gd" id="1_trail"]
+
+[node name="Trail" type="ColorRect"]
+offset_right = 24.0
+offset_bottom = 24.0
+script = ExtResource("1_trail")

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b7qw8n5xjyv0g"]
+
+[ext_resource type="Script" uid="uid://ciivfgybqgt0q" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://cktqb2bttn5v4" path="res://scripts/background.gd" id="2_bg"]
+[ext_resource type="Script" uid="uid://hu5cskdfa2my" path="res://scripts/food.gd" id="3_food"]
+[ext_resource type="Script" uid="uid://bmy447mao204v" path="res://scripts/grid.gd" id="4_grid"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font_size = 48
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font_size = 64
+font_color = Color(1, 0.8, 0, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node2D" unique_id=196440490]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1784971571]
+offset_right = 540.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.15, 1)
+script = ExtResource("2_bg")
+
+[node name="Grid" type="Node2D" parent="." unique_id=496975693]
+script = ExtResource("4_grid")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1304723339]
+position = Vector2(270, 480)
+
+[node name="Food" type="ColorRect" parent="." unique_id=1253041647]
+offset_right = 24.0
+offset_bottom = 24.0
+script = ExtResource("3_food")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1972461685]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=377993902]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 520.0
+offset_bottom = 80.0
+text = "SCORE: 0"
+label_settings = SubResource("LabelSettings_1")
+
+[node name="ComboLabel" type="Label" parent="UI" unique_id=145919423]
+visible = false
+offset_left = 20.0
+offset_top = 400.0
+offset_right = 520.0
+offset_bottom = 500.0
+pivot_offset = Vector2(250, 50)
+text = "COMBO x2!"
+label_settings = SubResource("LabelSettings_2")
+horizontal_alignment = 1
+
+[node name="GlowOverlay" type="ColorRect" parent="UI" unique_id=1176857868]
+modulate = Color(1, 1, 1, 0)
+offset_right = 540.0
+offset_bottom = 960.0
+color = Color(1, 1, 0.5, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=580482550]
